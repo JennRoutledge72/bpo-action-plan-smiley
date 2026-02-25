@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BPO Action Plan - Smiley</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #f4f5f7;
+      --surface: #ffffff;
+      --border: #dfe3e8;
+      --text: #1a1a1a;
+      --text-secondary: #637381;
+      --accent: #5c6ac4;
+      --accent-hover: #4959bd;
+      --danger: #d72c0d;
+      --success: #008060;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(0,0,0,0.08);
+      --shadow-lg: 0 4px 16px rgba(0,0,0,0.1);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    header {
+      background: var(--accent);
+      color: white;
+      padding: 22px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(92,106,196,0.3);
+    }
+
+    header h1 {
+      font-size: 20px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    header h1 .logo {
+      background: rgba(255,255,255,0.2);
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .entry-count {
+      font-size: 13px;
+      background: rgba(255,255,255,0.2);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+      font-family: inherit;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary { background: var(--accent); color: white; }
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .btn-white { background: rgba(255,255,255,0.2); color: white; border: 1px solid rgba(255,255,255,0.3); }
+    .btn-white:hover { background: rgba(255,255,255,0.3); }
+
+    .btn-secondary { background: var(--bg); color: var(--text); border: 1px solid var(--border); }
+    .btn-secondary:hover { background: #ebeced; }
+
+    .btn-danger {
+      background: transparent;
+      color: var(--danger);
+      border: 1px solid var(--danger);
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+    .btn-danger:hover { background: #fef2f0; }
+
+    .btn-edit {
+      background: transparent;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+    .btn-edit:hover { background: #f4f5ff; }
+
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 28px 32px;
+    }
+
+    .form-section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-section h2 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full-width { grid-column: 1 / -1; }
+
+    label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input, textarea, select {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--surface);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(92,106,196,0.15);
+    }
+
+    textarea { resize: vertical; min-height: 80px; }
+
+    .form-actions {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+    }
+
+    .search-bar {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 20px;
+      align-items: center;
+    }
+
+    .search-bar input {
+      flex: 1;
+      padding: 10px 14px;
+    }
+
+    .search-bar select {
+      min-width: 180px;
+    }
+
+    .card-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .action-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      transition: box-shadow 0.15s;
+    }
+
+    .action-card:hover { box-shadow: var(--shadow-lg); }
+
+    .card-top {
+      padding: 20px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .card-info { flex: 1; }
+
+    .card-info h3 {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .card-info p {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .meta-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      background: var(--bg);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .meta-tag strong { color: var(--text); font-weight: 600; }
+
+    .card-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+      align-items: flex-start;
+    }
+
+    .updates-section {
+      border-top: 1px solid var(--border);
+      padding: 16px 24px;
+      background: #fafbfc;
+    }
+
+    .updates-section h4 {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 12px;
+    }
+
+    .update-item {
+      display: flex;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #eef0f2;
+      font-size: 13px;
+    }
+
+    .update-item:last-child { border-bottom: none; }
+
+    .update-date {
+      color: var(--text-secondary);
+      white-space: nowrap;
+      font-weight: 500;
+      min-width: 90px;
+    }
+
+    .update-text {
+      color: var(--text);
+      flex: 1;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .update-form {
+      display: flex;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .update-form input {
+      flex: 1;
+      padding: 8px 12px;
+      font-size: 13px;
+    }
+
+    .update-form .btn {
+      padding: 8px 16px;
+      font-size: 13px;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .empty-state .empty-icon { font-size: 40px; margin-bottom: 8px; opacity: 0.4; }
+    .empty-state p { font-size: 15px; margin-top: 8px; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: #1a1a1a;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(80px);
+      opacity: 0;
+      transition: all 0.3s ease;
+      z-index: 200;
+    }
+
+    .toast.show { transform: translateY(0); opacity: 1; }
+
+    .status-badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .status-open { background: #fff3e0; color: #8a6200; }
+    .status-in-progress { background: #e3f2fd; color: #1565c0; }
+    .status-completed { background: #e4f3ed; color: #005c45; }
+    .status-blocked { background: #fef2f0; color: #d72c0d; }
+
+    @media (max-width: 768px) {
+      header { padding: 16px 20px; flex-wrap: wrap; gap: 10px; }
+      main { padding: 20px 16px; }
+      .form-section { padding: 20px; }
+      .form-grid { grid-template-columns: 1fr; }
+      .card-top { flex-direction: column; }
+      .search-bar { flex-direction: column; }
+      .search-bar select { min-width: unset; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1><span class="logo">AP</span> BPO Action Plan - Smiley</h1>
+  <div class="header-actions">
+    <span class="entry-count" id="entryCount">0 items</span>
+    <button class="btn btn-white" onclick="exportCSV()">Export CSV</button>
+  </div>
+</header>
+
+<main>
+  <section class="form-section">
+    <h2 id="formTitle">New Action Item</h2>
+    <form id="actionForm" onsubmit="handleSubmit(event)">
+      <div class="form-grid">
+        <div class="form-group full-width">
+          <label for="actionItem">Action Item</label>
+          <input type="text" id="actionItem" placeholder="What needs to be done?" required>
+        </div>
+        <div class="form-group full-width">
+          <label for="details">Details</label>
+          <textarea id="details" placeholder="Describe the action plan details, context, and expected outcome..." required></textarea>
+        </div>
+        <div class="form-group">
+          <label for="site">Site</label>
+          <input type="text" id="site" list="siteSuggestions" placeholder="e.g. Manila, Bogota" required>
+          <datalist id="siteSuggestions"></datalist>
+        </div>
+        <div class="form-group">
+          <label for="vendorManager">Vendor Manager</label>
+          <input type="text" id="vendorManager" list="vmSuggestions" placeholder="e.g. Jane Smith" required>
+          <datalist id="vmSuggestions"></datalist>
+        </div>
+        <div class="form-group">
+          <label for="status">Status</label>
+          <select id="status">
+            <option value="Open">Open</option>
+            <option value="In Progress">In Progress</option>
+            <option value="Completed">Completed</option>
+            <option value="Blocked">Blocked</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="priority">Priority</label>
+          <select id="priority">
+            <option value="Medium">Medium</option>
+            <option value="High">High</option>
+            <option value="Low">Low</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="button" class="btn btn-secondary" id="cancelEdit" onclick="cancelEdit()" style="display:none;">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="submitBtn">Add Action Item</button>
+      </div>
+    </form>
+  </section>
+
+  <div class="search-bar">
+    <input type="text" id="searchInput" placeholder="Search action items..." oninput="renderCards()">
+    <select id="filterStatus" onchange="renderCards()">
+      <option value="">All Statuses</option>
+      <option value="Open">Open</option>
+      <option value="In Progress">In Progress</option>
+      <option value="Completed">Completed</option>
+      <option value="Blocked">Blocked</option>
+    </select>
+    <select id="filterVM" onchange="renderCards()">
+      <option value="">All Vendor Managers</option>
+    </select>
+  </div>
+
+  <div class="card-list" id="cardList"></div>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  let items = JSON.parse(localStorage.getItem('bpoActionItems') || '[]');
+  let editingId = null;
+
+  function save() {
+    localStorage.setItem('bpoActionItems', JSON.stringify(items));
+    updateCount();
+    updateFilters();
+  }
+
+  function updateCount() {
+    const n = items.length;
+    document.getElementById('entryCount').textContent = `${n} item${n === 1 ? '' : 's'}`;
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
+
+  function escapeHtml(str) {
+    const div = document.createElement('div');
+    div.textContent = str;
+    return div.innerHTML;
+  }
+
+  function statusClass(s) {
+    return 'status-' + s.toLowerCase().replace(/\s+/g, '-');
+  }
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    const data = {
+      id: editingId || Date.now().toString(),
+      created: editingId ? items.find(x => x.id === editingId)?.created || new Date().toISOString() : new Date().toISOString(),
+      actionItem: document.getElementById('actionItem').value.trim(),
+      details: document.getElementById('details').value.trim(),
+      site: document.getElementById('site').value.trim(),
+      vendorManager: document.getElementById('vendorManager').value.trim(),
+      status: document.getElementById('status').value,
+      priority: document.getElementById('priority').value,
+      updates: editingId ? (items.find(x => x.id === editingId)?.updates || []) : [],
+    };
+
+    if (editingId) {
+      const idx = items.findIndex(x => x.id === editingId);
+      if (idx !== -1) items[idx] = data;
+      editingId = null;
+      document.getElementById('formTitle').textContent = 'New Action Item';
+      document.getElementById('submitBtn').textContent = 'Add Action Item';
+      document.getElementById('cancelEdit').style.display = 'none';
+      showToast('Action item updated');
+    } else {
+      items.unshift(data);
+      showToast('Action item added');
+    }
+
+    save();
+    renderCards();
+    updateSuggestions();
+    e.target.reset();
+  }
+
+  function editItem(id) {
+    const item = items.find(x => x.id === id);
+    if (!item) return;
+    editingId = id;
+    document.getElementById('actionItem').value = item.actionItem;
+    document.getElementById('details').value = item.details;
+    document.getElementById('site').value = item.site;
+    document.getElementById('vendorManager').value = item.vendorManager;
+    document.getElementById('status').value = item.status;
+    document.getElementById('priority').value = item.priority || 'Medium';
+    document.getElementById('formTitle').textContent = 'Edit Action Item';
+    document.getElementById('submitBtn').textContent = 'Update Action Item';
+    document.getElementById('cancelEdit').style.display = 'inline-block';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function cancelEdit() {
+    editingId = null;
+    document.getElementById('actionForm').reset();
+    document.getElementById('formTitle').textContent = 'New Action Item';
+    document.getElementById('submitBtn').textContent = 'Add Action Item';
+    document.getElementById('cancelEdit').style.display = 'none';
+  }
+
+  function deleteItem(id) {
+    if (!confirm('Delete this action item?')) return;
+    items = items.filter(x => x.id !== id);
+    save();
+    renderCards();
+    updateSuggestions();
+    showToast('Action item deleted');
+  }
+
+  function addUpdate(id) {
+    const input = document.getElementById(`update-input-${id}`);
+    const text = input.value.trim();
+    if (!text) return;
+    const item = items.find(x => x.id === id);
+    if (!item) return;
+    if (!item.updates) item.updates = [];
+    item.updates.push({
+      date: new Date().toISOString(),
+      text: text,
+    });
+    save();
+    renderCards();
+    showToast('Update added');
+  }
+
+  function getFiltered() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const statusFilter = document.getElementById('filterStatus').value;
+    const vmFilter = document.getElementById('filterVM').value;
+    let filtered = items;
+    if (statusFilter) filtered = filtered.filter(i => i.status === statusFilter);
+    if (vmFilter) filtered = filtered.filter(i => i.vendorManager === vmFilter);
+    if (q) {
+      filtered = filtered.filter(i =>
+        [i.actionItem, i.details, i.site, i.vendorManager, i.status, i.priority,
+         ...(i.updates || []).map(u => u.text)
+        ].some(v => (v || '').toLowerCase().includes(q))
+      );
+    }
+    return filtered;
+  }
+
+  function renderCards() {
+    const filtered = getFiltered();
+    const container = document.getElementById('cardList');
+
+    if (filtered.length === 0) {
+      container.innerHTML = `
+        <div class="empty-state">
+          <div class="empty-icon">\uD83D\uDCCB</div>
+          <p>${items.length === 0 ? 'No action items yet. Add your first one above.' : 'No items match your filters.'}</p>
+        </div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(item => {
+      const updates = (item.updates || []).slice().reverse();
+      const updatesHtml = updates.length > 0
+        ? updates.map(u => `
+            <div class="update-item">
+              <span class="update-date">${new Date(u.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
+              <span class="update-text">${escapeHtml(u.text)}</span>
+            </div>`).join('')
+        : '<div style="font-size:13px;color:var(--text-secondary);">No updates yet.</div>';
+
+      return `
+        <div class="action-card">
+          <div class="card-top">
+            <div class="card-info">
+              <h3>${escapeHtml(item.actionItem)}</h3>
+              <p>${escapeHtml(item.details)}</p>
+              <div class="card-meta">
+                <span class="status-badge ${statusClass(item.status)}">${escapeHtml(item.status)}</span>
+                <span class="meta-tag"><strong>Site:</strong> ${escapeHtml(item.site)}</span>
+                <span class="meta-tag"><strong>VM:</strong> ${escapeHtml(item.vendorManager)}</span>
+                <span class="meta-tag"><strong>Priority:</strong> ${escapeHtml(item.priority || 'Medium')}</span>
+                <span class="meta-tag">Created ${new Date(item.created).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span>
+              </div>
+            </div>
+            <div class="card-actions">
+              <button class="btn btn-edit" onclick="editItem('${item.id}')">Edit</button>
+              <button class="btn btn-danger" onclick="deleteItem('${item.id}')">Delete</button>
+            </div>
+          </div>
+          <div class="updates-section">
+            <h4>Updates (${updates.length})</h4>
+            ${updatesHtml}
+            <div class="update-form">
+              <input type="text" id="update-input-${item.id}" placeholder="Add an update..." onkeydown="if(event.key==='Enter'){event.preventDefault();addUpdate('${item.id}');}">
+              <button class="btn btn-primary" onclick="addUpdate('${item.id}')">Post</button>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+  }
+
+  function updateFilters() {
+    const vmSelect = document.getElementById('filterVM');
+    const currentVal = vmSelect.value;
+    const vms = [...new Set(items.map(i => i.vendorManager).filter(Boolean))].sort();
+    vmSelect.innerHTML = '<option value="">All Vendor Managers</option>' +
+      vms.map(vm => `<option value="${escapeHtml(vm)}" ${vm === currentVal ? 'selected' : ''}>${escapeHtml(vm)}</option>`).join('');
+  }
+
+  function updateSuggestions() {
+    const sites = [...new Set(items.map(i => i.site).filter(Boolean))];
+    document.getElementById('siteSuggestions').innerHTML = sites.map(s => `<option value="${escapeHtml(s)}">`).join('');
+    const vms = [...new Set(items.map(i => i.vendorManager).filter(Boolean))];
+    document.getElementById('vmSuggestions').innerHTML = vms.map(v => `<option value="${escapeHtml(v)}">`).join('');
+  }
+
+  function exportCSV() {
+    if (items.length === 0) { showToast('No items to export'); return; }
+    const headers = ['Created', 'Action Item', 'Details', 'Site', 'Vendor Manager', 'Status', 'Priority', 'Updates'];
+    const statusFilter = document.getElementById('filterStatus').value;
+    const vmFilter = document.getElementById('filterVM').value;
+    let exportData = items;
+    if (statusFilter) exportData = exportData.filter(i => i.status === statusFilter);
+    if (vmFilter) exportData = exportData.filter(i => i.vendorManager === vmFilter);
+
+    const csvContent = [
+      headers.join(','),
+      ...exportData.map(i => [
+        new Date(i.created).toLocaleDateString('en-US'),
+        `"${(i.actionItem || '').replace(/"/g, '""')}"`,
+        `"${(i.details || '').replace(/"/g, '""')}"`,
+        `"${(i.site || '').replace(/"/g, '""')}"`,
+        `"${(i.vendorManager || '').replace(/"/g, '""')}"`,
+        `"${(i.status || '').replace(/"/g, '""')}"`,
+        `"${(i.priority || '').replace(/"/g, '""')}"`,
+        `"${(i.updates || []).map(u => `[${new Date(u.date).toLocaleDateString('en-US')}] ${u.text}`).join(' | ').replace(/"/g, '""')}"`,
+      ].join(','))
+    ].join('\n');
+
+    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `bpo-action-plan-${new Date().toISOString().slice(0,10)}.csv`;
+    link.click();
+    URL.revokeObjectURL(link.href);
+    showToast('CSV exported');
+  }
+
+  renderCards();
+  updateCount();
+  updateFilters();
+  updateSuggestions();
+</script>
+
+</body>
+</html>
